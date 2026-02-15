@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Línea del Tiempo — Historia de la Inteligencia Artificial</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ═══════════════════════════════════════
+           CSS VARIABLES & RESET
+           ═══════════════════════════════════════ */
+        :root {
+            --color-bg: #FAFAF7;
+            --color-bg-warm: #F5F0E8;
+            --color-bg-card: #FFFFFF;
+            --color-text: #2C2C2C;
+            --color-text-soft: #5A5A5A;
+            --color-text-muted: #8A8A8A;
+            --color-accent: #C0713A;
+            --color-accent-light: #E8C9A8;
+            --color-accent-glow: rgba(192, 113, 58, 0.12);
+            --color-line: #D4CFC4;
+            --color-border: #E8E4DB;
+            --color-tag-bg: #F0EBE2;
+            --color-winter: #7B9BAA;
+            --color-winter-light: #D6E5EB;
+            --color-boom: #8B9E6B;
+            --color-boom-light: #DDE8CF;
+            --color-origin: #9E8B9E;
+            --color-origin-light: #E4DBE4;
+            --font-display: 'Playfair Display', Georgia, serif;
+            --font-body: 'Source Sans 3', 'Segoe UI', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            --max-width: 1100px;
+            --radius: 12px;
+            --radius-sm: 8px;
+            --shadow-card: 0 2px 20px rgba(0,0,0,0.04), 0 1px 4px rgba(0,0,0,0.03);
+            --shadow-card-hover: 0 8px 40px rgba(0,0,0,0.08), 0 2px 8px rgba(0,0,0,0.04);
+            --transition: 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* ═══════════════════════════════════════
+           HERO HEADER
+           ═══════════════════════════════════════ */
+        .hero {
+            position: relative;
+            padding: clamp(3rem, 8vw, 6rem) clamp(1.5rem, 5vw, 3rem);
+            text-align: center;
+            background: linear-gradient(175deg, #F5F0E8 0%, #FAFAF7 60%, #EDE8DF 100%);
+            border-bottom: 1px solid var(--color-border);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -20%;
+            width: 140%;
+            height: 200%;
+            background: radial-gradient(ellipse at 30% 20%, rgba(192,113,58,0.06) 0%, transparent 50%),
+                        radial-gradient(ellipse at 70% 80%, rgba(123,155,170,0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--color-accent);
+            background: var(--color-accent-glow);
+            padding: 0.4em 1.2em;
+            border-radius: 100px;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 5vw, 3.4rem);
+            font-weight: 900;
+            line-height: 1.15;
+            color: var(--color-text);
+            max-width: 800px;
+            margin: 0 auto 1rem;
+            position: relative;
+        }
+
+        .hero h1 em {
+            color: var(--color-accent);
+            font-style: italic;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2.5vw, 1.15rem);
+            color: var(--color-text-soft);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            font-weight: 300;
+        }
+
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem 1.5rem;
+            font-size: 0.82rem;
+            color: var(--color-text-muted);
+        }
+
+        .hero-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .hero-meta svg {
+            width: 14px;
+            height: 14px;
+            opacity: 0.5;
+        }
+
+        /* ═══════════════════════════════════════
+           NAV DOTS (mini-nav)
+           ═══════════════════════════════════════ */
+        .nav-dots {
+            position: fixed;
+            right: clamp(0.5rem, 2vw, 1.5rem);
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .nav-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--color-line);
+            border: 2px solid var(--color-bg);
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-dot:hover,
+        .nav-dot.active {
+            background: var(--color-accent);
+            transform: scale(1.3);
+        }
+
+        .nav-dot .dot-tooltip {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--color-text);
+            color: #fff;
+            font-size: 0.68rem;
+            font-family: var(--font-mono);
+            padding: 0.25em 0.6em;
+            border-radius: 4px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s;
+        }
+
+        .nav-dot:hover .dot-tooltip {
+            opacity: 1;
+        }
+
+        /* ═══════════════════════════════════════
+           TIMELINE CONTAINER
+           ═══════════════════════════════════════ */
+        .timeline-container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 3vw, 2rem);
+            position: relative;
+        }
+
+        /* Central line */
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, transparent, var(--color-line) 5%, var(--color-line) 95%, transparent);
+            transform: translateX(-50%);
+        }
+
+        /* ═══════════════════════════════════════
+           TIMELINE ITEM
+           ═══════════════════════════════════════ */
+        .timeline-item {
+            position: relative;
+            width: 50%;
+            padding: 0 clamp(1.5rem, 3vw, 2.5rem);
+            margin-bottom: clamp(2rem, 4vw, 3rem);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+            text-align: left;
+        }
+
+        /* Connector dot */
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            top: 1.8rem;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--color-bg);
+            border: 3px solid var(--color-accent);
+            z-index: 2;
+            transition: var(--transition);
+        }
+
+        .timeline-item:nth-child(odd)::before {
+            right: -8px;
+        }
+
+        .timeline-item:nth-child(even)::before {
+            left: -8px;
+        }
+
+        .timeline-item:hover::before {
+            background: var(--color-accent);
+            box-shadow: 0 0 0 5px var(--color-accent-glow);
+        }
+
+        /* Connector line */
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            top: 2.15rem;
+            width: clamp(1rem, 2vw, 1.5rem);
+            height: 2px;
+            background: var(--color-line);
+        }
+
+        .timeline-item:nth-child(odd)::after {
+            right: 6px;
+        }
+
+        .timeline-item:nth-child(even)::after {
+            left: 6px;
+        }
+
+        /* ═══════════════════════════════════════
+           CARD
+           ═══════════════════════════════════════ */
+        .card {
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius);
+            padding: clamp(1.2rem, 3vw, 1.8rem);
+            box-shadow: var(--shadow-card);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--color-accent);
+            opacity: 0;
+            transition: opacity var(--transition);
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-card-hover);
+            transform: translateY(-2px);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card.expanded::before {
+            opacity: 1;
+        }
+
+        /* Year pill */
+        .card-year {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--color-accent);
+            background: var(--color-accent-glow);
+            padding: 0.2em 0.7em;
+            border-radius: 100px;
+            margin-bottom: 0.6rem;
+        }
+
+        .card-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 0.5rem;
+            color: var(--color-text);
+        }
+
+        .card-figures {
+            font-size: 0.8rem;
+            color: var(--color-text-muted);
+            margin-bottom: 0.7rem;
+            font-style: italic;
+        }
+
+        .card-summary {
+            font-size: 0.92rem;
+            color: var(--color-text-soft);
+            line-height: 1.65;
+        }
+
+        /* Expand button */
+        .card-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            margin-top: 0.8rem;
+            font-size: 0.78rem;
+            font-family: var(--font-mono);
+            color: var(--color-accent);
+            background: none;
+            border: none;
+            cursor: pointer;
+            letter-spacing: 0.03em;
+            transition: var(--transition);
+        }
+
+        .card-toggle:hover {
+            color: var(--color-text);
+        }
+
+        .card-toggle svg {
+            width: 14px;
+            height: 14px;
+            transition: transform var(--transition);
+        }
+
+        .card.expanded .card-toggle svg {
+            transform: rotate(180deg);
+        }
+
+        /* Expanded content */
+        .card-detail {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .card.expanded .card-detail {
+            max-height: 800px;
+        }
+
+        .card-detail-inner {
+            padding-top: 1rem;
+            margin-top: 0.8rem;
+            border-top: 1px solid var(--color-border);
+            font-size: 0.88rem;
+            color: var(--color-text-soft);
+            line-height: 1.75;
+        }
+
+        .card-detail-inner p + p {
+            margin-top: 0.6rem;
+        }
+
+        /* Tag for era */
+        .era-tag {
+            display: inline-block;
+            font-size: 0.65rem;
+            font-family: var(--font-mono);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 0.15em 0.55em;
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+        }
+
+        .era-origin { background: var(--color-origin-light); color: #6B546B; }
+        .era-winter { background: var(--color-winter-light); color: #4A6F7F; }
+        .era-revival { background: var(--color-boom-light); color: #5A7040; }
+        .era-boom { background: #FFF3D6; color: #8B7030; }
+
+        /* ═══════════════════════════════════════
+           SECTION DIVIDERS
+           ═══════════════════════════════════════ */
+        .era-divider {
+            text-align: center;
+            padding: 1.5rem 0;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 3;
+        }
+
+        .era-divider span {
+            display: inline-block;
+            font-family: var(--font-display);
+            font-size: 0.85rem;
+            font-weight: 700;
+            font-style: italic;
+            padding: 0.4em 1.5em;
+            background: var(--color-bg);
+            border: 1px solid var(--color-border);
+            border-radius: 100px;
+            color: var(--color-text-soft);
+        }
+
+        /* ═══════════════════════════════════════
+           AUTHOR & BIBLIOGRAPHY SECTIONS
+           ═══════════════════════════════════════ */
+        .section-block {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: clamp(2rem, 5vw, 3.5rem) clamp(1rem, 3vw, 2rem);
+        }
+
+        .author-block {
+            background: linear-gradient(135deg, var(--color-bg-warm) 0%, #F0EDE5 100%);
+            border-top: 1px solid var(--color-border);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .author-card {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .author-card h2 {
+            font-family: var(--font-display);
+            font-size: clamp(1.1rem, 3vw, 1.4rem);
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .author-card .author-role {
+            font-size: 0.95rem;
+            color: var(--color-text-soft);
+            margin-bottom: 0.15rem;
+        }
+
+        .author-card .author-institution {
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+            font-style: italic;
+        }
+
+        .author-card .author-label {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--color-accent);
+            margin-bottom: 0.8rem;
+        }
+
+        /* Bibliography */
+        .biblio-section {
+            border-top: 1px solid var(--color-border);
+        }
+
+        .biblio-section h2 {
+            font-family: var(--font-display);
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .biblio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr));
+            gap: 1rem;
+        }
+
+        .biblio-item {
+            font-size: 0.82rem;
+            line-height: 1.6;
+            color: var(--color-text-soft);
+            padding: 0.8rem 1rem;
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+        }
+
+        .biblio-item:hover {
+            border-color: var(--color-accent-light);
+        }
+
+        .biblio-item strong {
+            color: var(--color-text);
+            font-weight: 600;
+        }
+
+        .biblio-item em {
+            color: var(--color-accent);
+        }
+
+        /* Footer */
+        .site-footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            font-size: 0.75rem;
+            color: var(--color-text-muted);
+            border-top: 1px solid var(--color-border);
+        }
+
+        /* ═══════════════════════════════════════
+           RESPONSIVE — MOBILE FIRST OVERRIDES
+           ═══════════════════════════════════════ */
+        @media (max-width: 768px) {
+            .timeline-container::before {
+                left: 20px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                left: 0 !important;
+                text-align: left !important;
+                padding-left: 50px;
+                padding-right: 1rem;
+            }
+
+            .timeline-item::before {
+                left: 13px !important;
+                right: auto !important;
+            }
+
+            .timeline-item::after {
+                left: 27px !important;
+                right: auto !important;
+                width: 16px;
+            }
+
+            .nav-dots {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .timeline-container::before {
+                left: 14px;
+            }
+
+            .timeline-item {
+                padding-left: 38px;
+            }
+
+            .timeline-item::before {
+                left: 8px !important;
+                width: 12px;
+                height: 12px;
+            }
+
+            .timeline-item::after {
+                left: 20px !important;
+                width: 12px;
+            }
+
+            .card {
+                padding: 1rem;
+            }
+        }
+
+        /* ═══════════════════════════════════════
+           SCROLL TO TOP BUTTON
+           ═══════════════════════════════════════ */
+        .scroll-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--color-accent);
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(192,113,58,0.3);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: var(--transition);
+            z-index: 99;
+        }
+
+        .scroll-top.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(192,113,58,0.4);
+        }
+
+        /* ═══════════════════════════════════════
+           PRINT STYLES
+           ═══════════════════════════════════════ */
+        @media print {
+            .nav-dots, .scroll-top, .card-toggle { display: none; }
+            .card-detail { max-height: none !important; }
+            .timeline-item { opacity: 1 !important; transform: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ═══════ HERO ═══════ -->
+    <header class="hero">
+        <div class="hero-badge">Actividad 3 · Maestría en IA</div>
+        <h1>Diez Hitos que Definieron la <em>Inteligencia Artificial</em></h1>
+        <p class="hero-subtitle">Línea del tiempo histórica con explicación crítica — del Test de Turing al Transformer</p>
+        <div class="hero-meta">
+            <span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                1950 — 2017
+            </span>
+            <span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+                10 eventos clave
+            </span>
+            <span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                67 años de historia
+            </span>
+        </div>
+    </header>
+
+    <!-- ═══════ NAV DOTS ═══════ -->
+    <nav class="nav-dots" id="navDots" aria-label="Navegación rápida"></nav>
+
+    <!-- ═══════ TIMELINE ═══════ -->
+    <main class="timeline-container" id="timeline">
+
+        <!-- Era label -->
+        <div class="era-divider"><span>Los fundadores · 1950–1959</span></div>
+
+        <!-- 1. 1950 -->
+        <article class="timeline-item" data-year="1950">
+            <div class="card" onclick="toggleCard(this)">
+                <span class="era-tag era-origin">Orígenes</span>
+                <div class="card-year">1950</div>
+                <h3 class="card-title">El Test de Turing</h3>
+                <p class="card-figures">Alan Turing · «Computing Machinery and Intelligence» · Revista Mind</p>
+                <p class="card-summary">
+                    Alan Turing transformó la pregunta filosófica «¿Pueden pensar las máquinas?» en un criterio empírico medible: el Juego de Imitación. Si un interrogador humano no logra distinguir, mediante texto, a una máquina de un humano, la máquina debe considerarse funcionalmente inteligente. Esta reformulación conductista eliminó el debate estéril sobre la conciencia y proporcionó a la naciente disciplina de la IA su primer marco de evaluación.
+                </p>
+                <button class="card-toggle" aria-label="Ver más detalles">
+                    Leer más
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="card-detail">
+                    <div class="card-detail-inner">
+                        <p>Turing escribió el artículo en la Universidad de Manchester, donde dirigía el Computing Machine Laboratory. Su trayectoria previa incluía descifrar Enigma en Bletchley Park y formalizar la computación universal (1936). En el mismo artículo propuso la «máquina niño»: en vez de programar inteligencia adulta, crear una máquina simple y entrenarla mediante castigo y recompensa, anticipando el aprendizaje por refuerzo décadas antes de que existiera como disciplina.</p>
+                        <p>Turing predijo que hacia el año 2000, una computadora con 10⁹ bits de memoria podría engañar a un interrogador el 30% del tiempo tras cinco minutos de conversación. La crítica más célebre vino de John Searle en 1980 con el argumento de la «Habitación China», que distingue manipulación sintáctica de comprensión semántica genuina.</p>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- 2. 1957 -->
+        <article class="timeline-item" data-year="1957">
+            <div class="card" onclick="toggleCard(this)">
+                <span class="era-tag era-origin">Orígenes</span>
+                <div class="card-year">1957</div>
+                <h3 class="card-title">El Perceptrón de Rosenblatt</h3>
+                <p class="card-figures">Frank Rosenblatt · Cornell Aeronautical Laboratory · Mark I Perceptron</p>
+                <p class="card-summary">
+                    Frank Rosenblatt diseñó la primera red neuronal artificial capaz de aprender de la experiencia: el Perceptrón. Construido sobre las neuronas de McCulloch-Pitts (1943) y la regla de Hebb (1949), su innovación fue que los pesos sinápticos se ajustaban automáticamente mediante exposición a ejemplos. El Mark I Perceptron, una máquina electromecánica con 400 fotocélulas y potenciómetros motorizados, demostró el reconocimiento visual de patrones simples.
+                </p>
+                <button class="card-toggle" aria-label="Ver más detalles">
+                    Leer más
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="card-detail">
+                    <div class="card-detail-inner">
+                        <p>El 13 de julio de 1958, el New York Times reportó al Perceptrón como un «cerebro electrónico» capaz de aprender como un humano. La cobertura mediática fue excesiva: la Marina de EE.UU. esperaba que estas máquinas eventualmente «caminaran, hablaran y fueran conscientes de su existencia». Rosenblatt demostró matemáticamente el Teorema de Convergencia: si un problema es linealmente separable, el perceptrón converge a una solución correcta en pasos finitos.</p>
+                        <p>La financiación provenía de la Oficina de Investigación Naval (ONR) y la CIA lo usó secretamente entre 1963 y 1966 para análisis de imágenes satelitales. El Mark I se conserva actualmente en el Smithsonian. La limitación fundamental —que solo resuelve problemas linealmente separables— sería expuesta devastadoramente 12 años después.</p>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- 3. 1959 -->
+        <article class="timeline-item" data-year="1959">
+            <div class="card" onclick="toggleCard(this)">
+                <span class="era-tag era-origin">Orígenes</span>
+                <div class="card-year">1959</div>
+                <h3 class="card-title">Arthur Samuel acuña «Machine Learning»</h3>
+                <p class="card-figures">Arthur Samuel · IBM · «Some Studies in Machine Learning Using the Game of Checkers»</p>
+                <p class="card-summary">
+                    Arthur Samuel publicó en el IBM Journal su programa de damas que acuñó el término «Machine Learning». La idea era revolucionaria: un programa que aprende a jugar mejor de lo que puede jugar la persona que lo escribió. Usando un IBM 701, implementó búsqueda minimax, funciones de evaluación con pesos ajustables y auto-juego (self-play), demostrando que las máquinas podían mejorar con la experiencia sin programación explícita.
+                </p>
+                <button class="card-toggle" aria-label="Ver más detalles">
+                    Leer más
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="card-detail">
+                    <div class="card-detail-inner">
+                        <p>En 1961, el programa derrotó al campeón estatal de damas de Connecticut. Samuel implementó técnicas que hoy reconocemos como pilares del ML moderno: poda alfa-beta (ancestro de algoritmos de búsqueda en juegos), aprendizaje por memorización (precursor de experience replay) y selección automática de características donde los términos con coeficientes cercanos a cero se reemplazaban automáticamente.</p>
+                        <p>Sutton y Barto identifican su trabajo como precursor del aprendizaje por diferencia temporal (TD learning). Samuel demostró tres principios fundamentales: un programa puede superar a su creador, puede mejorar sin programación explícita, y los juegos son bancos de prueba ideales para la IA — paradigma que conduciría a Deep Blue, Watson y AlphaGo.</p>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- Era label -->
+        <div class="era-divider"><span>El invierno · 1969</span></div>
+
+        <!-- 4. 1969 -->
+        <article class="timeline-item" data-year="1969">
+            <div class="card" onclick="toggleCard(this)">
+                <span class="era-tag era-winter">Invierno de la IA</span>
+                <div class="card-year">1969</div>
+                <h3 class="card-title">«Perceptrons» de Minsky y Papert</h3>
+                <p class="card-figures">Marvin Minsky &amp; Seymour Papert · MIT Press · El libro que congeló una revolución</p>
+                <p class="card-summary">
+                    Minsky y Papert demostraron matemáticamente que el perceptrón de una capa no puede resolver el problema XOR ni ningún problema no linealmente separable. Aunque las pruebas eran correctas solo para redes de una capa, su «juicio intuitivo» sobre la esterilidad de las redes multicapa fue interpretado como un veredicto definitivo. Los recortes de financiamiento gubernamental fueron inmediatos y brutales, iniciando el primer «invierno de la IA» que duró aproximadamente 15 años.
+                </p>
+                <button class="card-toggle" aria-label="Ver más detalles">
+                    Leer más
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="card-detail">
+                    <div class="card-detail-inner">
+                        <p>El sociólogo Mikel Olazaran (1996) demostró que la «historia oficial» fue construida por el bando simbólico victorioso. El propio Minsky admitió que el libro era «frecuentemente citado pero nunca leído». La Enmienda Mansfield (1969) ya restringía a DARPA, y el Informe Lighthill (1973) devastó la financiación británica.</p>
+                        <p>Frank Rosenblatt murió en un accidente náutico en 1971, a los 43 años, creyendo que la obra de su vida había sido desacreditada. La ironía histórica es profunda: las redes neuronales declaradas «estériles» en 1969 terminaron siendo la tecnología más transformadora del siglo XXI. En la conferencia AI@50 de Dartmouth (2006), cuando le preguntaron si era el «diablo responsable del invierno», Minsky terminó gritando: «¡Sí, soy el diablo!».</p>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- Era label -->
+        <div class="era-divider"><span>El resurgimiento · 1986–1997</span></div>
+
+        <!-- 5. 1986 -->
+        <article class="timeline-item" data-year="1986">
+            <div class="card" onclick="toggleCard(this)">
+                <span class="era-tag era-revival">Resurgimiento</span>
+                <div class="card-year">1986</div>
+                <h3 class="card-title">La Retropropagación resucita las redes neuronales</h3>
+                <p class="card-figures">Rumelhart, Hinton &amp; Williams · Nature · «Learning representations by back-propagating errors»</p>
+                <p class="card-summary">
+                    Rumelhart, Hinton y Williams popularizaron en Nature el algoritmo de retropropagación (backpropagation), que permite entrenar redes neuronales multicapa ajustando pesos mediante la regla de cadena. Al reemplazar la función de umbral duro por la sigmoide diferenciable, los errores podían propagarse hacia atrás a través de capas ocultas. Esto resolvió directamente la limitación señalada por Minsky y Papert: las redes multicapa SÍ pueden resolver XOR y problemas no lineales.
+                </p>
+                <button class="card-toggle" aria-label="Ver más detalles">
+                    Leer más
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="card-detail">
+                    <div class="card-detail-inner">
+                        <p>Backpropagation no fue inventado en 1986. Seppo Linnainmaa describió la diferenciación automática en modo reverso en 1970, y Paul Werbos la aplicó a redes neuronales en su tesis doctoral de Harvard en 1974. Lo que Rumelhart, Hinton y Williams lograron fue popularizarlo de forma tan efectiva que, como admitió Rumelhart, «nadie necesitaría reinventarlo otra vez».</p>
+                        <p>Las capas ocultas aprenden representaciones internas del dominio, transformando el espacio de entrada para que los datos se vuelvan linealmente separables en dimensiones superiores. En 1988, DARPA anunció una nueva iniciativa de financiación en redes neuronales. Geoffrey Hinton recibiría el Premio Turing 2018 y el Nobel de Física 2024 por su trabajo en este campo.</p>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- 6. 1989 -->
+        <article class="timeline-item" data-year="1989">
+            <div class="card" onclick="toggleCard(this)">
+                <span class="era-tag era-revival">Resurgimiento</span>
+                <div class="card-year">1989</div>
+                <h3 class="card-title">LeCun y las Redes Convolucionales (LeNet)</h3>
+                <p class="card-figures">Yann LeCun · AT&amp;T Bell Labs · Reconocimiento de dígitos manuscritos</p>
+                <p class="card-summary">
+                    Yann LeCun demostró que las redes convolucionales (CNN) podían reconocer dígitos escritos a mano con alta precisión, aplicando backpropagation a arquitecturas con capas convolucionales, pooling y compartición de pesos. Inspirado en el cortex visual descubierto por Hubel y Wiesel (Nobel 1981), LeNet procesaba imágenes del correo postal de EE.UU. Su versión madura, LeNet-5 (1998), alcanzó 99.05% de precisión y leyó más del 10% de todos los cheques en Estados Unidos.
+                </p>
+                <button class="card-toggle" aria-label="Ver más detalles">
+                    Leer más
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="card-detail">
+                    <div class="card-detail-inner">
+                        <p>Las innovaciones de la CNN fueron transformadoras: campos receptivos locales (cada neurona conecta solo con una región de la imagen), compartición de pesos (el mismo filtro se aplica en todas las posiciones, reduciendo parámetros dramáticamente) y subsampling progresivo. La inspiración biológica provino del Neocognitron de Fukushima (1980), que modeló la jerarquía visual pero con aprendizaje no supervisado.</p>
+                        <p>A pesar de su éxito práctico, las CNN no dominaron inmediatamente: los conjuntos de datos eran pequeños, las CPUs lentas, y las SVM ofrecían garantías teóricas superiores. La convergencia de datos masivos (ImageNet), cómputo paralelo (GPUs) y mejoras algorítmicas tendría que esperar hasta 2012 para la revolución completa. LeCun recibiría el Premio Turing 2018.</p>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- 7. 1995 -->
+        <article class="timeline-item" data-year="1995">
+            <div class="card" onclick="toggleCard(this)">
+                <span class="era-tag era-revival">Resurgimiento</span>
+                <div class="card-year">1995</div>
+                <h3 class="card-title">Vapnik y las Máquinas de Vectores de Soporte</h3>
+                <p class="card-figures">Vladimir Vapnik &amp; Corinna Cortes · Bell Labs · «Support-Vector Networks»</p>
+                <p class="card-summary">
+                    Vapnik y Cortes introdujeron las SVM, que encontraban el hiperplano de máximo margen entre clases. Basadas en la Teoría del Aprendizaje Estadístico y la dimensión VC, las SVM ofrecían garantías teóricas de generalización que las redes neuronales carecían. Con el «truco del kernel», podían separar datos no lineales mapeándolos implícitamente a espacios de alta dimensión. Las SVM dominaron el aprendizaje automático durante casi dos décadas (1995–2012).
+                </p>
+                <button class="card-toggle" aria-label="Ver más detalles">
+                    Leer más
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="card-detail">
+                    <div class="card-detail-inner">
+                        <p>Vapnik desarrolló la teoría en la Unión Soviética desde los 1960s con Alexey Chervonenkis. Su algoritmo del «retrato generalizado» (1963) fue el primer clasificador de máximo margen. El aislamiento de la Guerra Fría mantuvo su trabajo desconocido en Occidente hasta que emigró a EE.UU. hacia 1990, uniéndose al mismo departamento de Bell Labs donde trabajaba LeCun.</p>
+                        <p>Las SVM se formulan como un problema de programación cuadrática convexa con solución global única — a diferencia de las redes neuronales, que enfrentan múltiples óptimos locales. Dominaron clasificación de texto, bioinformática y reconocimiento de imágenes hasta que AlexNet demostró en 2012 que, con suficientes datos y cómputo, las redes neuronales profundas superaban ampliamente a los métodos kernel.</p>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- 8. 1997 -->
+        <article class="timeline-item" data-year="1997">
+            <div class="card" onclick="toggleCard(this)">
+                <span class="era-tag era-revival">Resurgimiento</span>
+                <div class="card-year">1997</div>
+                <h3 class="card-title">Las LSTM resuelven el gradiente que se desvanece</h3>
+                <p class="card-figures">Sepp Hochreiter &amp; Jürgen Schmidhuber · Neural Computation · +98,800 citas</p>
+                <p class="card-summary">
+                    Las redes recurrentes convencionales (RNN) sufrían un problema fundamental: al entrenarlas, las señales de error decaían exponencialmente al retroceder en el tiempo, impidiendo aprender dependencias a largo plazo. Hochreiter y Schmidhuber resolvieron esto con las LSTM, que usan un «carrusel de error constante» y compuertas (entrada, salida, olvido) para controlar selectivamente el flujo de información. Las LSTM podían aprender dependencias con desfases superiores a 1,000 pasos temporales.
+                </p>
+                <button class="card-toggle" aria-label="Ver más detalles">
+                    Leer más
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="card-detail">
+                    <div class="card-detail-inner">
+                        <p>La clave técnica es el uso de actualizaciones aditivas (en vez de multiplicativas) al estado de celda, donde la derivada permanece cercana a 1 a lo largo del tiempo. La compuerta de olvido, añadida por Gers et al. en 2000, resultó ser el componente más crucial de toda la arquitectura según estudios posteriores.</p>
+                        <p>Las LSTM se convirtieron en el estándar para modelado de secuencias entre 2014 y 2017: Google Neural Machine Translation usó 8 capas bidireccionales; Siri, Google Assistant y Alexa dependían de LSTM para reconocimiento de voz. Las Highway Networks (2015) aplicaron los principios de compuertas a redes feedforward, anticipando ResNet. La llegada del Transformer en 2017 las desplazó en muchas tareas, pero sus principios de memoria selectiva influyeron profundamente en el diseño del propio Transformer.</p>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- Era label -->
+        <div class="era-divider"><span>La era del Deep Learning · 2012–2017</span></div>
+
+        <!-- 9. 2012 -->
+        <article class="timeline-item" data-year="2012">
+            <div class="card" onclick="toggleCard(this)">
+                <span class="era-tag era-boom">Auge</span>
+                <div class="card-year">2012</div>
+                <h3 class="card-title">AlexNet y el boom del Deep Learning</h3>
+                <p class="card-figures">Krizhevsky, Sutskever &amp; Hinton · ImageNet ILSVRC · GPUs NVIDIA</p>
+                <p class="card-summary">
+                    AlexNet ganó el desafío ImageNet con un error top-5 de 15.3%, superando al segundo lugar (26.2%) por un margen sin precedentes de 10.8 puntos. Esta red convolucional profunda de 8 capas y 60 millones de parámetros, entrenada en dos GPUs NVIDIA GTX 580, demostró que la convergencia de datos masivos (ImageNet, 14M imágenes), cómputo paralelo (GPUs) y mejoras algorítmicas (ReLU, Dropout) podía superar todos los métodos tradicionales de visión por computadora.
+                </p>
+                <button class="card-toggle" aria-label="Ver más detalles">
+                    Leer más
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="card-detail">
+                    <div class="card-detail-inner">
+                        <p>ImageNet fue concebido por Fei-Fei Li en 2006 con la visión de que los datos eran tan importantes como los algoritmos. Antes de 2012, los métodos ganadores usaban características manuales (SIFT, HOG) con SVM, con mejoras anuales menores a 2 puntos. Hinton, LeCun y Bengio — la «mafia canadiense» del deep learning — habían perseverado durante décadas cuando las redes neuronales eran impopulares, colaborando a través del CIFAR canadiense.</p>
+                        <p>La victoria desencadenó una fiebre del oro: Google adquirió la startup de Hinton por $44 millones (2013); Facebook contrató a LeCun para FAIR. Arquitecturas sucesivas como VGGNet, GoogLeNet y ResNet (2015, precisión sobrehumana) mejoraron sobre AlexNet. En 2019, Hinton, LeCun y Bengio recibieron el Premio Turing 2018 como «Padres de la Revolución del Deep Learning». Hinton recibió además el Nobel de Física 2024.</p>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- 10. 2017 -->
+        <article class="timeline-item" data-year="2017">
+            <div class="card" onclick="toggleCard(this)">
+                <span class="era-tag era-boom">Auge</span>
+                <div class="card-year">2017</div>
+                <h3 class="card-title">El Transformer: «Attention Is All You Need»</h3>
+                <p class="card-figures">Vaswani et al. · Google · NeurIPS 2017 · +173,000 citas</p>
+                <p class="card-summary">
+                    El equipo de Google propuso reemplazar completamente las RNNs con un mecanismo de autoatención (self-attention) donde cada token calcula pesos de atención con todos los demás tokens simultáneamente. Esto eliminó la secuencialidad de las RNN/LSTM, habilitó la paralelización completa en GPUs, y capturó mejor las dependencias de largo alcance. El Transformer se convirtió en la base de GPT, BERT, T5, LLaMA, Claude y toda la era de los modelos de lenguaje grandes (LLMs).
+                </p>
+                <button class="card-toggle" aria-label="Ver más detalles">
+                    Leer más
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="card-detail">
+                    <div class="card-detail-inner">
+                        <p>El mecanismo central —Attention(Q, K, V) = softmax(QK<sup>T</sup>/√d<sub>k</sub>) × V— permite que cada posición atienda directamente a todas las demás en O(1) operaciones secuenciales (vs. O(n) para RNNs). La atención multicabezal ejecuta 8 cabezas en paralelo, cada una capturando distintos tipos de relaciones lingüísticas. En traducción automática superó todos los resultados previos entrenando solo 3.5 días en 8 GPUs.</p>
+                        <p>Los 8 autores abandonaron Google; seis fundaron empresas: Shazeer fundó Character.AI (acuerdo de $2.7B con Google en 2024); Gomez co-fundó Cohere; Uszkoreit fundó Inceptive; Polosukhin fundó NEAR Protocol. En NVIDIA GTC 2024, Jensen Huang les entregó una placa que decía: «You transformed the world.» La progresión GPT-1 (110M) → GPT-3 (175B) → GPT-4 demostró que escalar Transformers con más datos y cómputo producía capacidades emergentes cada vez más sofisticadas.</p>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+    </main>
+
+    <!-- ═══════ AUTHOR ═══════ -->
+    <section class="author-block">
+        <div class="section-block">
+            <div class="author-card">
+                <p class="author-label">Elaborado por</p>
+                <h2>Roberto Cruz Lozano</h2>
+                <p class="author-role">Maestría en Inteligencia Artificial</p>
+                <p class="author-institution">Tecnológico Nacional de México (TecNM) — Instituto Tecnológico El Llano Aguascalientes</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════ BIBLIOGRAPHY ═══════ -->
+    <section class="biblio-section">
+        <div class="section-block">
+            <h2>Bibliografía</h2>
+            <div class="biblio-grid">
+                <div class="biblio-item">
+                    <strong>Turing, A. M.</strong> (1950). Computing Machinery and Intelligence. <em>Mind</em>, 59(236), 433–460.
+                </div>
+                <div class="biblio-item">
+                    <strong>Rosenblatt, F.</strong> (1958). The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain. <em>Psychological Review</em>, 65(6), 386–408.
+                </div>
+                <div class="biblio-item">
+                    <strong>Samuel, A. L.</strong> (1959). Some Studies in Machine Learning Using the Game of Checkers. <em>IBM Journal of Research and Development</em>, 3(3), 210–229.
+                </div>
+                <div class="biblio-item">
+                    <strong>Minsky, M. &amp; Papert, S.</strong> (1969). <em>Perceptrons: An Introduction to Computational Geometry</em>. MIT Press.
+                </div>
+                <div class="biblio-item">
+                    <strong>Rumelhart, D. E., Hinton, G. E. &amp; Williams, R. J.</strong> (1986). Learning representations by back-propagating errors. <em>Nature</em>, 323(6088), 533–536.
+                </div>
+                <div class="biblio-item">
+                    <strong>LeCun, Y. et al.</strong> (1989). Backpropagation Applied to Handwritten Zip Code Recognition. <em>Neural Computation</em>, 1(4), 541–551.
+                </div>
+                <div class="biblio-item">
+                    <strong>Cortes, C. &amp; Vapnik, V.</strong> (1995). Support-Vector Networks. <em>Machine Learning</em>, 20(3), 273–297.
+                </div>
+                <div class="biblio-item">
+                    <strong>Hochreiter, S. &amp; Schmidhuber, J.</strong> (1997). Long Short-Term Memory. <em>Neural Computation</em>, 9(8), 1735–1780.
+                </div>
+                <div class="biblio-item">
+                    <strong>Krizhevsky, A., Sutskever, I. &amp; Hinton, G. E.</strong> (2012). ImageNet Classification with Deep Convolutional Neural Networks. <em>Advances in Neural Information Processing Systems</em>, 25.
+                </div>
+                <div class="biblio-item">
+                    <strong>Vaswani, A. et al.</strong> (2017). Attention Is All You Need. <em>Advances in Neural Information Processing Systems</em>, 30.
+                </div>
+                <div class="biblio-item">
+                    <strong>Olazaran, M.</strong> (1996). A Sociological Study of the Official History of the Perceptrons Controversy. <em>Social Studies of Science</em>, 26(3), 611–659.
+                </div>
+                <div class="biblio-item">
+                    <strong>LeCun, Y., Bengio, Y. &amp; Hinton, G.</strong> (2015). Deep Learning. <em>Nature</em>, 521(7553), 436–444.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════ FOOTER ═══════ -->
+    <footer class="site-footer">
+        <p>Actividad 3 — Línea del tiempo histórica con explicación crítica · Maestría en Inteligencia Artificial · TecNM — IT El Llano Aguascalientes · 2025</p>
+    </footer>
+
+    <!-- ═══════ SCROLL TO TOP ═══════ -->
+    <button class="scroll-top" id="scrollTop" aria-label="Volver arriba" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+    </button>
+
+    <!-- ═══════ JAVASCRIPT ═══════ -->
+    <script>
+        // ── Card toggle ──
+        function toggleCard(card) {
+            // Close other expanded cards (accordion behavior)
+            document.querySelectorAll('.card.expanded').forEach(c => {
+                if (c !== card) c.classList.remove('expanded');
+            });
+            card.classList.toggle('expanded');
+        }
+
+        // ── Scroll animations (IntersectionObserver) ──
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.timeline-item').forEach(item => {
+            observer.observe(item);
+        });
+
+        // ── Navigation dots ──
+        const navContainer = document.getElementById('navDots');
+        const items = document.querySelectorAll('.timeline-item');
+        const years = [];
+
+        items.forEach((item, i) => {
+            const year = item.dataset.year;
+            years.push(year);
+            const dot = document.createElement('button');
+            dot.className = 'nav-dot';
+            dot.setAttribute('aria-label', `Ir a ${year}`);
+            dot.innerHTML = `<span class="dot-tooltip">${year}</span>`;
+            dot.addEventListener('click', () => {
+                item.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+            navContainer.appendChild(dot);
+        });
+
+        // Active dot on scroll
+        const dotButtons = navContainer.querySelectorAll('.nav-dot');
+        const dotObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const idx = Array.from(items).indexOf(entry.target);
+                    dotButtons.forEach((d, i) => d.classList.toggle('active', i === idx));
+                }
+            });
+        }, { threshold: 0.4 });
+
+        items.forEach(item => dotObserver.observe(item));
+
+        // ── Scroll-to-top button ──
+        const scrollBtn = document.getElementById('scrollTop');
+        window.addEventListener('scroll', () => {
+            scrollBtn.classList.toggle('show', window.scrollY > 600);
+        }, { passive: true });
+
+        // ── Keyboard accessibility for cards ──
+        document.querySelectorAll('.card').forEach(card => {
+            card.setAttribute('tabindex', '0');
+            card.setAttribute('role', 'button');
+            card.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleCard(card);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
